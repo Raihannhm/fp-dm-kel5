@@ -1,29 +1,3 @@
-# %% [markdown]
-# # Hierarchical Open-Set Recognition pada Gambar Hewan
-#
-# **Threshold leaf adaptif + rute pohon taksonomi (scope widening)**
-#
-# Modul fondasi dari pipeline `src/` dan `notebook_hosr_executed.ipynb`.
-# Fungsi bantu
-# ditulis di seksi tempat fungsi itu pertama kali dipakai. Tujuannya: ketika
-# sebuah gambar tidak dikenali sebagai salah satu dari 60 spesies known,
-# sistem tidak memaksakan label spesies yang salah, melainkan menaikkannya ke
-# kelompok taksonomi yang benar (mis. Karnivora, Burung), ke "Hewan", atau
-# menandainya "Non-Hewan".
-#
-# | Keluaran | Arti |
-# |---|---|
-# | `leaf` | nama spesies (lolos threshold leaf) |
-# | `sub_cluster` | nama kelompok taksonomi hasil voting tetangga terdekat |
-# | `root` | "Hewan" (tetangga terdekat tidak sepakat) |
-# | `out_of_domain` | "Non-Hewan" (terlalu jauh dari semua data latih) |
-#
-# ## Seksi 0 - Setup & Konfigurasi
-#
-# Konfigurasi (`CFG`), seed tetap, folder keluaran, dan dua fungsi bantu JSON.
-# Semua path relatif terhadap akar proyek.
-
-# %%
 import json
 import os
 import random
@@ -61,12 +35,10 @@ for key in ["OUT_DIR", "CACHE_DIR", "ARTIFACT_DIR", "TABLE_DIR", "FIG_DIR"]:
     Path(CFG[key]).mkdir(parents=True, exist_ok=True)
 TAB, FIG, ART = Path(CFG["TABLE_DIR"]), Path(CFG["FIG_DIR"]), Path(CFG["ARTIFACT_DIR"])
 
-# %%
-# Matplotlib: inline di notebook; figur juga disimpan ke outputs/figures/.
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "outputs" / "cache" / "mpl"))
 import matplotlib.pyplot as plt
 
-try:  # pastikan figur tampil di notebook walau MPLBACKEND=Agg di environment
+try:
     get_ipython().run_line_magic("matplotlib", "inline")
 except NameError:
     pass
@@ -88,9 +60,3 @@ def load_json(path):
 
 
 print(f"Akar proyek: {ROOT} | seed {SEED}")
-
-# %% [markdown]
-# ### Temuan Seksi 0
-#
-# Seed tetap 42 dan semua folder keluaran siap. Konfigurasi final ditulis ke
-# `outputs/config.json` di Seksi 11.

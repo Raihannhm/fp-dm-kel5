@@ -1,0 +1,138 @@
+[
+  {
+    "distance": 0.26193541288375854,
+    "threshold": 0.43747711181640625,
+    "nearest_leaf": "antelope",
+    "nearest_leaf_distance": 0.26193541288375854,
+    "route_share": NaN,
+    "prediction": "antelope",
+    "level": "leaf",
+    "node_id": 4,
+    "path": [
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "image_id": "train/antelope/02f4b3be2d.jpg",
+    "split": "train",
+    "true_class": "antelope"
+  },
+  {
+    "distance": 0.24537765979766846,
+    "threshold": 0.5163162350654602,
+    "nearest_leaf": "moth",
+    "nearest_leaf_distance": 0.24537765979766846,
+    "route_share": NaN,
+    "prediction": "moth",
+    "level": "leaf",
+    "node_id": 50,
+    "path": [
+      50,
+      11,
+      10,
+      0
+    ],
+    "image_id": "train/moth/52bf796280.jpg",
+    "split": "train",
+    "true_class": "moth"
+  },
+  {
+    "distance": 0.7625391483306885,
+    "threshold": 0.3213793635368347,
+    "nearest_leaf": "okapi",
+    "nearest_leaf_distance": 0.7625391483306885,
+    "route_share": 0.8058715312430653,
+    "prediction": "Ungulata",
+    "level": "sub_cluster",
+    "node_id": 3,
+    "path": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "image_id": "train/antelope/02f4b3be2d.jpg",
+    "split": "pseudo_unknown",
+    "true_class": "antelope"
+  },
+  {
+    "distance": 0.7732584476470947,
+    "threshold": 0.49280232191085815,
+    "nearest_leaf": "ox",
+    "nearest_leaf_distance": 0.7732584476470947,
+    "route_share": 1.0,
+    "prediction": "Ungulata",
+    "level": "sub_cluster",
+    "node_id": 3,
+    "path": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "image_id": "train/antelope/03d7fc0888.jpg",
+    "split": "pseudo_unknown",
+    "true_class": "antelope"
+  },
+  {
+    "distance": 0.25249671936035156,
+    "threshold": 0.41799336671829224,
+    "nearest_leaf": "kangaroo",
+    "nearest_leaf_distance": 0.25249671936035156,
+    "route_share": NaN,
+    "prediction": "kangaroo",
+    "level": "leaf",
+    "node_id": 41,
+    "path": [
+      41,
+      40,
+      2,
+      1,
+      0
+    ],
+    "image_id": "test/0009fc27d9.jpg",
+    "split": "test",
+    "true_class": NaN
+  },
+  {
+    "distance": 0.568371593952179,
+    "threshold": 0.2944900691509247,
+    "nearest_leaf": "lobster",
+    "nearest_leaf_distance": 0.568371593952179,
+    "route_share": 0.8071931093423387,
+    "prediction": "Invertebrata Laut",
+    "level": "sub_cluster",
+    "node_id": 37,
+    "path": [
+      37,
+      10,
+      0
+    ],
+    "image_id": "test/4d02dfebb4.jpg",
+    "split": "test",
+    "true_class": NaN
+  },
+  {
+    "distance": 0.25249671936035156,
+    "threshold": 0.41799336671829224,
+    "nearest_leaf": "kangaroo",
+    "nearest_leaf_distance": 0.25249671936035156,
+    "route_share": NaN,
+    "prediction": "kangaroo",
+    "level": "leaf",
+    "node_id": 41,
+    "path": [
+      41,
+      40,
+      2,
+      1,
+      0
+    ],
+    "image_path": "d:\\Visual_Studio_Code\\FP DM\\a\\DM Full maybe\\data\\test\\0009fc27d9.jpg",
+    "image_id": "test/0009fc27d9.jpg",
+    "split": "predict_image",
+    "true_class": null
+  }
+]

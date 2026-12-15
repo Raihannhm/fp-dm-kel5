@@ -1,0 +1,19 @@
+ablasi,setting,metrik_1,nilai_1,metrik_2,nilai_2,terpilih
+A1 backbone leaf,dinov2_vits14,skor_komposit,0.9609506673235391,M2_auroc,0.9454378170352896,True
+A1 backbone leaf,bioclip2,skor_komposit,0.7181599642090264,M2_auroc,0.9285332459355043,False
+A1 backbone leaf,clip_vitb16,skor_komposit,0.6050064745326688,M2_auroc,0.9084699209924657,False
+A1 backbone leaf,resnet50,skor_komposit,0.4634011197121503,M2_auroc,0.9310323817678557,False
+A1 backbone leaf,efficientnet_b0,skor_komposit,0.23816347055876244,M2_auroc,0.9227464919012266,False
+A1 backbone leaf,bioclip,skor_komposit,0.19879209437666878,M2_auroc,0.8659612387974492,False
+A2 prototipe per kelas,k=1 (gamma 1.5),retention,0.8895524484063445,mislabel,0.11316376391397663,False
+A2 prototipe per kelas,k=2 (gamma 1.5),retention,0.8924847056417988,mislabel,0.1087592362435758,False
+A2 prototipe per kelas,k=3 (gamma 1),retention,0.8529713446306846,mislabel,0.07389472432302895,True
+A3 backbone rute,clip_vitb16,M6_rute_tepat,0.8775981524249422,M6_rute_salah,0.07505773672055427,True
+A3 backbone rute,dinov2_vits14,M6_rute_tepat,0.8329484218629715,M6_rute_salah,0.11277906081601231,False
+A3 backbone rute,bioclip2,M6_rute_tepat,0.7994611239414935,M6_rute_salah,0.12971516551193227,False
+A3 backbone rute,bioclip,M6_rute_tepat,0.7555812163202463,M6_rute_salah,0.1766743648960739,False
+A3 backbone rute,resnet50,M6_rute_tepat,0.7517321016166282,M6_rute_salah,0.1859122401847575,False
+A3 backbone rute,efficientnet_b0,M6_rute_tepat,0.7509622786759046,M6_rute_salah,0.17128560431100848,False
+A4 target retention,">= 0.8 (k=3, gamma 1)",retention,0.8529713446306846,mislabel,0.07389472432302895,False
+A4 target retention,">= 0.85 (k=3, gamma 1)",retention,0.8529713446306846,mislabel,0.07389472432302895,True
+A4 target retention,">= 0.9 (k=3, gamma 2)",retention,0.931604612503393,mislabel,0.15035839797975525,False
