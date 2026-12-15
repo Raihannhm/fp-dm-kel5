@@ -1,21 +1,11 @@
-#!/usr/bin/env python
-"""
-Ekstraksi fitur backbone yang dapat dilanjutkan (resumable) dan di-cache.
-
-Pemakaian:
-    python extract_features.py --backbone NAME [--limit N] [--batch-size B]
-
-Cache final: outputs/cache/features/<NAME>/{F_train.npy,F_test.npy,order_hash.txt}
---limit N hanya untuk uji; hasil TIDAK ditulis ke cache final.
-"""
 from __future__ import annotations
-
+from PIL import Image
 import argparse
 import hashlib
 import json
 import time
 from pathlib import Path
-
+from torchvision import transforms
 import numpy as np
 import pandas as pd
 import torch
@@ -40,7 +30,6 @@ OPENCLIP_MODELS = {
 }
 ALL_BACKBONES = list(TORCHVISION_MODELS) + list(TIMM_MODELS) + list(OPENCLIP_MODELS)
 
-
 def order_hash(ids):
     h = hashlib.sha256()
     for x in ids:
@@ -48,17 +37,12 @@ def order_hash(ids):
         h.update(b"\n")
     return h.hexdigest()
 
-
 class AspectResizePad:
-    """Resize sisi terpanjang ke `size`, pad ke size x size dengan warna abu."""
-
     def __init__(self, size=224, fill=128):
         self.size = size
         self.fill = fill
 
     def __call__(self, img):
-        from PIL import Image
-
         w, h = img.size
         scale = self.size / max(w, h)
         nw, nh = max(1, round(w * scale)), max(1, round(h * scale))
@@ -67,19 +51,14 @@ class AspectResizePad:
         canvas.paste(img, ((self.size - nw) // 2, (self.size - nh) // 2))
         return canvas
 
-
 def _build_transform(mean, std, size=224):
-    from torchvision import transforms
-
     return transforms.Compose([
         AspectResizePad(size),
         transforms.ToTensor(),
         transforms.Normalize(mean, std),
     ])
 
-
 def load_model(name):
-    """Kembalikan (model, transform, device, deskripsi)."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if name in TORCHVISION_MODELS:
         import torchvision.models as tvm
@@ -112,11 +91,8 @@ def load_model(name):
         return model, tf, device, f"open_clip/{OPENCLIP_MODELS[name]}"
     raise ValueError(f"backbone tidak dikenal: {name}")
 
-
 @torch.no_grad()
 def encode_paths(model, tf, device, paths, batch_size=32):
-    from PIL import Image
-
     feats = []
     for i in range(0, len(paths), batch_size):
         chunk = paths[i:i + batch_size]
@@ -136,9 +112,7 @@ def encode_paths(model, tf, device, paths, batch_size=32):
         feats.append(out.cpu().numpy())
     return np.concatenate(feats, axis=0) if feats else np.zeros((0, 1), np.float32)
 
-
 def find_dataset(root):
-    """Folder yang berisi train/ dan test/ (sama dengan Seksi 1 notebook)."""
     for base in [root / "data", root / "dataset", root]:
         if (base / "train").is_dir():
             return base
@@ -146,7 +120,6 @@ def find_dataset(root):
         if p.is_dir() and (p.parent / "test").is_dir():
             return p.parent
     raise SystemExit("Folder dataset berisi train/ dan test/ tidak ditemukan")
-
 
 def load_meta():
     if not META.exists():
@@ -158,7 +131,6 @@ def load_meta():
     train = df[df.split == "train"].reset_index(drop=True)
     test = df[df.split == "test"].reset_index(drop=True)
     return train, test
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -224,7 +196,6 @@ def main():
                    "device": device, "order_hash": h}, f, indent=2)
     print(f"[{a.backbone}] cache final tersimpan di {out_dir}")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
