@@ -1,0 +1,26 @@
+# Lingkungan & cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+
+# OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dataset gambar (disiapkan lokal, tidak di-commit) & ground truth
+data/
+animals/
+
+# Notebook hasil rakit lokal (pakai notebook_hosr_executed.ipynb di repo)
+notebook_hosr.ipynb
+
+# Cache berat & log lokal yang bisa dibuat ulang
+outputs/cache/
+outputs/logs/
+*.zip
