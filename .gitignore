@@ -8,7 +8,7 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 
-# OS & editor
+# Sistem operasi & editor
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -17,10 +17,10 @@ desktop.ini
 data/
 animals/
 
-# Notebook hasil rakit lokal (pakai notebook_hosr_executed.ipynb di repo)
+# Notebook rakitan sementara (sumber notebook tersimpan di notebook_hosr_executed.ipynb)
 notebook_hosr.ipynb
 
-# Cache berat & log lokal yang bisa dibuat ulang
+# Cache berat, fitur sementara & log lokal yang dapat dibuat ulang
 outputs/cache/
 outputs/logs/
 *.zip
